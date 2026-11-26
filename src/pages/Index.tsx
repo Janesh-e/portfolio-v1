@@ -1,30 +1,31 @@
-
-import { useEffect, useRef } from 'react';
-import Hero from '@/components/Hero';
-import About from '@/components/About';
-import Projects from '@/components/Projects';
-import Experience from '@/components/Experience';
-import Skills from '@/components/Skills';
-import Education from '@/components/Education';
-import Achievements from '@/components/Achievements';
-import Certifications from '@/components/Certifications';
-import Contact from '@/components/Contact';
-import Navigation from '@/components/Navigation';
+import Nav from "@/components/site/Nav";
+import Hero from "@/components/site/Hero";
+import PageField from "@/components/site/PageField";
+import Work from "@/components/site/Work";
+import MLWork from "@/components/site/MLWork";
+import Process from "@/components/site/Process";
+import Stack from "@/components/site/Stack";
+import Record from "@/components/site/Record";
+import Contact from "@/components/site/Contact";
 
 const Index = () => {
   return (
-    <div className="bg-black text-white min-h-screen overflow-x-hidden">
-      <Navigation />
-      <Hero />
-      <About />
-      <Projects />
-      <Experience />
-      <Skills />
-      <Education />
-      <Certifications />
-      <Achievements />
-      <Contact />
-    </div>
+    <>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <PageField />
+      <Nav />
+      <main id="main" className="page-content">
+        <Hero />
+        <Work />
+        <MLWork />
+        <Process />
+        <Stack />
+        <Record />
+        <Contact />
+      </main>
+    </>
   );
 };
 

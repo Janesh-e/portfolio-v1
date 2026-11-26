@@ -1,27 +1,20 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { ArrowLeft } from "lucide-react";
+import PageField from "@/components/site/PageField";
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error(
-      "404 Error: User attempted to access non-existent route:",
-      location.pathname
-    );
-  }, [location.pathname]);
-
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">404</h1>
-        <p className="text-xl text-gray-600 mb-4">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 hover:text-blue-700 underline">
-          Return to Home
+const NotFound = () => (
+  <>
+    <PageField />
+    <main className="page-content wrap" style={{ minHeight: "100svh", display: "grid", alignContent: "center", gap: 20 }}>
+      <h1 className="t-display">404</h1>
+      <p className="t-lead">Nothing lives at this address. The portfolio is one page.</p>
+      <div>
+        <a href="/" className="btn btn-primary">
+          <ArrowLeft aria-hidden="true" />
+          Back to the portfolio
         </a>
       </div>
-    </div>
-  );
-};
+    </main>
+  </>
+);
 
 export default NotFound;
