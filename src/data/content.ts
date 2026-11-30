@@ -437,3 +437,196 @@ export const routes = [
     subject: "Collaboration: ",
   },
 ];
+
+/* ------------------------------------------------------------------
+   Studio: the freelance web-work page at /studio
+   The three sites are concept builds for fictional businesses, hosted from
+   github.com/Janesh-e/demo-websites. Screens were captured from the live sites.
+   ------------------------------------------------------------------ */
+
+export type StudioFeature = {
+  id: string;
+  label: string;
+  detail: string;
+  screen: string;
+  /** where the feature sits on the screen, in % of the frame */
+  spot: [number, number];
+};
+
+export type StudioSite = {
+  id: string;
+  name: string;
+  kind: string;
+  line: string;
+  url: string;
+  urlLabel: string;
+  code: string;
+  /** the whole home page, top to bottom, for the hover scroll */
+  page: string;
+  stack: string;
+  screens: { id: string; src: string; alt: string }[];
+  features: StudioFeature[];
+};
+
+const demoBase = "https://janesh-e.github.io/demo-websites";
+const demoCode = "https://github.com/Janesh-e/demo-websites/tree/main";
+
+export const studioSites: StudioSite[] = [
+  {
+    id: "gaming-fever",
+    name: "Gaming Fever",
+    kind: "Gaming lounge, Bengaluru",
+    line: "A site for a late-night gaming lounge. Visitors browse the games, pick their exact station on a 3D floor plan and book a slot.",
+    url: `${demoBase}/gaming-fever/`,
+    urlLabel: "janesh-e.github.io/demo-websites/gaming-fever",
+    code: `${demoCode}/gaming-fever`,
+    page: "/work/studio/gf-page.webp",
+    stack: "React, Vite, Three.js",
+    screens: [
+      { id: "home", src: "/work/studio/gf-home.webp", alt: "Gaming Fever home page: Play after dark, with Book a session and Explore games buttons over a red-lit lounge" },
+      { id: "games", src: "/work/studio/gf-games.webp", alt: "Gaming Fever game library: Counter-Strike 2, Tekken 8, Forza Horizon 5 and EA Sports FC 26, with platform filters" },
+      { id: "booking", src: "/work/studio/gf-booking.webp", alt: "Gaming Fever booking: a 3D floor plan of PC stations beside a session builder with date, duration and start times" },
+      { id: "cafe", src: "/work/studio/gf-cafe.webp", alt: "Gaming Fever café: a burger and fries photo beside a tabbed menu with prices" },
+    ],
+    features: [
+      { id: "first-move", label: "Two clear first moves", detail: "The first screen says what the place is and offers two choices: book a session or browse the games.", screen: "home", spot: [15, 55] },
+      { id: "library", label: "Game library with filters", detail: "Filter by PC, PlayStation or sim racing. Each game opens a short trailer preview.", screen: "games", spot: [29, 26] },
+      { id: "floor", label: "Pick your station in 3D", detail: "An orbitable floor plan of the lounge. Every station is also a button, so it works by keyboard and without 3D.", screen: "booking", spot: [31, 52] },
+      { id: "slots", label: "Slot booking with a live total", detail: "Choose the date, duration and start time and the price updates as you go.", screen: "booking", spot: [78, 78] },
+      { id: "menu", label: "Café menu in tabs", detail: "Burgers, drinks and sweets with prices, so people can plan a whole evening.", screen: "cafe", spot: [62, 40] },
+    ],
+  },
+  {
+    id: "gridline",
+    name: "Gridline Kart Club",
+    kind: "Electric karting track, Bengaluru",
+    line: "A site for an outdoor karting venue. You explore the circuit in 3D, race a timed lap, look round the karts and book a heat for your group.",
+    url: `${demoBase}/gridline-karting/`,
+    urlLabel: "janesh-e.github.io/demo-websites/gridline-karting",
+    code: `${demoCode}/gridline-karting`,
+    page: "/work/studio/gk-page.webp",
+    stack: "React, Vite, Three.js",
+    screens: [
+      { id: "home", src: "/work/studio/gk-home.webp", alt: "Gridline home page: Find your fast line, with a driver in a yellow electric kart" },
+      { id: "circuit", src: "/work/studio/gk-circuit.webp", alt: "Gridline circuit: a 3D model of the track beside a track guide listing its corners" },
+      { id: "fleet", src: "/work/studio/gk-fleet.webp", alt: "Gridline fleet: a 3D electric kart with a steering control and specifications" },
+      { id: "booking", src: "/work/studio/gk-grid.webp", alt: "Gridline booking: heat types and prices beside a calendar of start times and a driver count" },
+    ],
+    features: [
+      { id: "circuit", label: "The track in 3D", detail: "Orbit the circuit from above, with a track guide that names each corner.", screen: "circuit", spot: [37, 53] },
+      { id: "trial", label: "A playable time trial", detail: "Race a three-sector lap and the site replays your personal best. It keeps people on the page.", screen: "circuit", spot: [93, 18] },
+      { id: "garage", label: "Kart garage", detail: "Turn the steering wheel and look round adult and junior karts, built from original 3D geometry.", screen: "fleet", spot: [33, 56] },
+      { id: "group", label: "Booking that knows your group", detail: "Pick a heat type and the number of drivers, and the open slots and the total follow your group.", screen: "booking", spot: [86, 27] },
+    ],
+  },
+  {
+    id: "weft-hour",
+    name: "Weft Hour",
+    kind: "Independent clothing label",
+    line: "A storefront for a small clothing label. Instead of a product grid, you browse a rail of garments, pull one forward and turn it round before adding it to your bag.",
+    url: `${demoBase}/weft-hour/`,
+    urlLabel: "janesh-e.github.io/demo-websites/weft-hour",
+    code: `${demoCode}/weft-hour`,
+    page: "/work/studio/wh-page.webp",
+    stack: "React, Vite, Three.js",
+    screens: [
+      { id: "rack", src: "/work/studio/wh-rack.webp", alt: "Weft Hour fitting room: four garments hanging on a 3D clothing rail" },
+      { id: "inspect", src: "/work/studio/wh-inspect.webp", alt: "Weft Hour garment view: the Field Jacket pulled forward with zoom controls, sizes and a size guide" },
+      { id: "edit", src: "/work/studio/wh-edit.webp", alt: "Weft Hour collection: four products with names, prices and category filters" },
+    ],
+    features: [
+      { id: "rail", label: "A rail you browse like a real one", detail: "Scroll, drag, swipe or use the arrow keys to move along the rail.", screen: "rack", spot: [46, 58] },
+      { id: "turn", label: "Turn it round and zoom in", detail: "Pick a garment and it comes forward. See the front and back and zoom into the detail.", screen: "inspect", spot: [36, 89] },
+      { id: "sizes", label: "Sizes and a size guide", detail: "Choose a size beside the garment, with measurements one tap away.", screen: "inspect", spot: [81, 67] },
+      { id: "shop", label: "Collection, bag and checkout", detail: "A filterable collection, a bag and a demo checkout, which also work in a plain photo view without 3D.", screen: "edit", spot: [87, 19] },
+    ],
+  },
+];
+
+export type StudioOffer = { title: string; text: string; seen: string[]; ai?: boolean };
+
+export const studioOffers: StudioOffer[] = [
+  {
+    title: "Business sites",
+    text: "A fast, clear site that says what you do and gets people to call, visit or book.",
+    seen: ["gaming-fever", "gridline", "weft-hour"],
+  },
+  {
+    title: "Bookings and reservations",
+    text: "Slots, group sizes, prices and a confirmation, like the lounge and the karting track above.",
+    seen: ["gaming-fever", "gridline"],
+  },
+  {
+    title: "Online stores",
+    text: "Products, size guides, a bag and checkout. I have wired up Razorpay payments before, for HustlrMate.",
+    seen: ["weft-hour"],
+  },
+  {
+    title: "Interactive 3D",
+    text: "Floor plans, product viewers and small games in the browser, with a plain version for devices that can't run 3D.",
+    seen: ["gaming-fever", "gridline", "weft-hour"],
+  },
+  {
+    title: "Redesigns",
+    text: "Your current site rebuilt to look current and load fast, keeping what already works for you.",
+    seen: [],
+  },
+  {
+    title: "AI features",
+    text: "An assistant that answers from your own menu, catalogue or FAQ, smarter search, or drafted replies to enquiries.",
+    seen: [],
+    ai: true,
+  },
+];
+
+export const studioAiIdeas = [
+  "Answer customer questions from your own menu, price list or FAQ",
+  "Help visitors find the right product, slot or package",
+  "Draft replies to enquiries and bookings for you to approve",
+];
+
+export const studioLoop = [
+  {
+    title: "Talk",
+    text: "We go through what the business does, who the site is for and what it should get people to do.",
+    where: "A call or a chat",
+  },
+  {
+    title: "Design",
+    text: "I design the main screens first, so you see the site and say what to change before it's built.",
+    where: "Screens you can click",
+  },
+  {
+    title: "Build",
+    text: "I build it and send you a live preview link, so you can try it on your own phone as it grows.",
+    where: "A private preview link",
+  },
+  {
+    title: "Review",
+    text: "We check it together on desktop and phone, and I fix everything you flag.",
+    where: "Desktop and phone",
+  },
+  {
+    title: "Launch",
+    text: "I put it live on your domain and hand over the code, the logins and how to update it.",
+    where: "Your domain",
+  },
+];
+
+export const studioRoutes = [
+  {
+    who: "A new website",
+    what: "Tell me what the business does and what the site should get people to do.",
+    subject: "Website: ",
+  },
+  {
+    who: "An online store",
+    what: "What you sell, roughly how many products, and how you take payment today.",
+    subject: "Online store: ",
+  },
+  {
+    who: "AI for my site",
+    what: "What your customers ask most, and where the answers live now.",
+    subject: "AI for my site: ",
+  },
+];

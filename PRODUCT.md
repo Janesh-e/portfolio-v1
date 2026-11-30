@@ -11,7 +11,7 @@ web
 Three kinds of visitor, all arriving from a link Janesh sends them:
 
 - Recruiters and hiring managers screening an AI/ML engineer: they want role fit, shipped work, stack and a CV in under a minute.
-- Prospective freelance clients: they want proof he can take a product from idea to store listing, and a way to start a conversation.
+- Prospective freelance clients: they want proof he can take a product from idea to store listing, and a way to start a conversation. Small businesses wanting a website are sent to /studio instead.
 - Developers worldwide looking to collaborate: they want to see what he builds, how he works, and where his code lives.
 
 ## Product Purpose
@@ -28,7 +28,8 @@ AI/ML first, not a generic full-stack developer: he ships end to end with AI in 
 ## Operating Context
 
 - Shared as a link to recruiters, clients and collaborators; read on desktop and phone.
-- Vite + React + TypeScript + Tailwind, single page with anchor navigation.
+- Vite + React + TypeScript + Tailwind. Two routes: / (the AI/ML portfolio, single page with anchor navigation) and /studio (web work for freelance clients: three live concept sites from github.com/Janesh-e/demo-websites, services, process, contact). The main page links to /studio only from Contact and the footer; the demo sites never appear on /.
+- The host must rewrite unknown paths to index.html so /studio loads directly.
 - CV is `public/cv.pdf`.
 - Planned later: a section for workflows he uses, and blog posts.
 

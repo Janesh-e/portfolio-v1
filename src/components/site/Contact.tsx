@@ -1,9 +1,46 @@
-import { useState } from "react";
-import { ArrowRight, Check, Copy } from "lucide-react";
-import { SiGithub, SiLinkedin } from "react-icons/si";
-import { person, routes } from "@/data/content";
+import { useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight, Check, Copy, MapPin, Phone } from "lucide-react";
+import { SiGithub, SiGmail, SiLinkedin } from "react-icons/si";
+import { person, routes as homeRoutes } from "@/data/content";
 
-export default function Contact() {
+type Route = { who: string; what: string; subject: string };
+
+type Props = {
+  title?: string;
+  lead?: string;
+  routes?: Route[];
+  /** a line under the routes, pointing to the other page */
+  aside?: ReactNode;
+  footerNote?: ReactNode;
+};
+
+const homeAside = (
+  <p className="routes__aside">
+    Need a website for your business?
+    <Link to="/studio" className="text-link">
+      <span>See my web work</span>
+      <ArrowRight aria-hidden="true" />
+    </Link>
+  </p>
+);
+
+const homeFooter = (
+  <>
+    <span>Designed and built with AI in the loop. The field above is a live canvas.</span>
+    <Link to="/studio" className="link">
+      Web work
+    </Link>
+  </>
+);
+
+export default function Contact({
+  title = "Start a conversation",
+  lead = "Pick the one that fits. Each opens an email to me with the subject filled in.",
+  routes = homeRoutes,
+  aside = homeAside,
+  footerNote = homeFooter,
+}: Props) {
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -21,9 +58,9 @@ export default function Contact() {
       <div className="wrap">
         <header className="section-head">
           <h2 id="contact-title" className="t-h2">
-            Start a conversation
+            {title}
           </h2>
-          <p className="t-lead">Pick the one that fits. Each opens an email to me with the subject filled in.</p>
+          <p className="t-lead">{lead}</p>
         </header>
 
         <ul className="routes">
@@ -39,11 +76,13 @@ export default function Contact() {
             </li>
           ))}
         </ul>
+        {aside}
 
         <dl className="direct">
           <div>
             <dt>Email</dt>
             <dd>
+              <SiGmail aria-hidden="true" className="direct__icon" style={{ color: "#EA4335" }} />
               <a href={`mailto:${person.email}`} className="link">
                 {person.email}
               </a>
@@ -59,6 +98,7 @@ export default function Contact() {
           <div>
             <dt>Phone</dt>
             <dd>
+              <Phone aria-hidden="true" className="direct__icon" />
               <a href={person.phoneHref} className="link">
                 {person.phone}
               </a>
@@ -79,13 +119,16 @@ export default function Contact() {
           </div>
           <div>
             <dt>Based in</dt>
-            <dd>{person.location}</dd>
+            <dd>
+              <MapPin aria-hidden="true" className="direct__icon" />
+              {person.location}
+            </dd>
           </div>
         </dl>
 
         <footer className="footer">
           <span>© {new Date().getFullYear()} Janesh E</span>
-          <span>Designed and built with AI in the loop. The field above is a live canvas.</span>
+          {footerNote}
         </footer>
       </div>
     </section>

@@ -1,9 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { Download, Menu, X } from "lucide-react";
 import Mark from "./Mark";
 import { person } from "@/data/content";
 
-const links = [
+type NavLink = { id: string; label: string };
+
+const homeLinks: NavLink[] = [
   { id: "work", label: "Work" },
   { id: "ml", label: "ML projects" },
   { id: "process", label: "How I work" },
@@ -12,7 +15,37 @@ const links = [
   { id: "contact", label: "Contact" },
 ];
 
-export default function Nav() {
+const cvAction = (
+  <a href={person.cv} download="Janesh_E_CV.pdf" className="btn nav__cta">
+    <Download aria-hidden="true" />
+    CV
+  </a>
+);
+
+const cvSheetAction = (
+  <a href={person.cv} download="Janesh_E_CV.pdf" className="btn btn-primary">
+    <Download aria-hidden="true" />
+    Download CV
+  </a>
+);
+
+type Props = {
+  links?: NavLink[];
+  /** where the mark goes: the top of this page, or back to the main portfolio */
+  home?: { to: string; label: string };
+  action?: ReactNode;
+  sheetAction?: ReactNode;
+  /** extra links at the end of the phone sheet, such as a way back to the portfolio */
+  sheetExtra?: { to: string; label: string }[];
+};
+
+export default function Nav({
+  links = homeLinks,
+  home,
+  action = cvAction,
+  sheetAction = cvSheetAction,
+  sheetExtra = [],
+}: Props) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
@@ -45,23 +78,35 @@ export default function Nav() {
       io.disconnect();
       window.removeEventListener("scroll", top);
     };
-  }, []);
+  }, [links]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
   }, [open]);
+
+  const tab = open ? 0 : -1;
 
   return (
     <>
       <header className="nav" data-scrolled={scrolled || open}>
         <div className="wrap nav__inner">
-          <a href="#top" className="nav__mark" aria-label="Janesh E, back to top">
-            <Mark className="nav__mark-glyph" />
-            Janesh E
-          </a>
+          {home ? (
+            <Link to={home.to} className="nav__mark" aria-label={home.label}>
+              <Mark className="nav__mark-glyph" />
+              Janesh E
+            </Link>
+          ) : (
+            <a href="#top" className="nav__mark" aria-label="Janesh E, back to top">
+              <Mark className="nav__mark-glyph" />
+              Janesh E
+            </a>
+          )}
           <nav aria-label="Sections" className="nav__links">
             {links.map((l) => (
               <a key={l.id} href={`#${l.id}`} className="nav__link" aria-current={active === l.id ? "true" : undefined}>
@@ -69,10 +114,7 @@ export default function Nav() {
               </a>
             ))}
           </nav>
-          <a href={person.cv} download="Janesh_E_CV.pdf" className="btn nav__cta">
-            <Download aria-hidden="true" />
-            CV
-          </a>
+          {action}
           <button
             type="button"
             className="nav__toggle"
@@ -85,16 +127,19 @@ export default function Nav() {
           </button>
         </div>
       </header>
-      <div id="nav-sheet" className="nav-sheet" data-open={open} aria-hidden={!open}>
+      <div id="nav-sheet" className="nav-sheet" data-open={open} aria-hidden={!open} onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
         {links.map((l) => (
-          <a key={l.id} href={`#${l.id}`} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>
+          <a key={l.id} href={`#${l.id}`} tabIndex={tab}>
             {l.label}
           </a>
         ))}
-        <a href={person.cv} download="Janesh_E_CV.pdf" className="btn btn-primary" tabIndex={open ? 0 : -1}>
-          <Download aria-hidden="true" />
-          Download CV
-        </a>
+        {sheetExtra.map((l) => (
+          <Link key={l.to} to={l.to} tabIndex={tab} className="nav-sheet__extra">
+            {l.label}
+          </Link>
+        ))}
+        {/* the closed sheet is visibility: hidden, so nothing in it takes focus */}
+        {sheetAction}
       </div>
     </>
   );
