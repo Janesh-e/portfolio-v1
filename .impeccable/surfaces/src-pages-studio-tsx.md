@@ -11,6 +11,8 @@ Scope: the /studio route at src/pages/Studio.tsx and src/components/studio/. Vis
 
 Proof: three concept sites for fictional businesses (github.com/Janesh-e/demo-websites), screens captured from the live GitHub Pages builds into public/work/studio/. Always labelled as concept builds; no client names, prices, testimonials or counts.
 
+Gaming Fever also shows its AI concierge (Fever Desk) and owner portal (/admin/). Those screens were captured from the local dev build on 2026-11-30 with no OpenRouter key: the concierge conversation and the inbox draft were written for the capture, run through the real UI, and the frame note says so (screen `note` in content.ts). Recapture with real model output once the key is live on Cloudflare.
+
 ## Direction contract
 
 THESIS: The sites are the pitch. Visitors see three working sites, then see each feature pinned to the place on the screen where it lives. Rejects the freelancer template of service cards, pricing tiers and testimonials.

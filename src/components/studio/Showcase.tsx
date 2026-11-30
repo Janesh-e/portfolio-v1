@@ -25,6 +25,7 @@ function Site({ site, flip }: { site: StudioSite; flip: boolean }) {
 
   const feature = site.features[active];
   const screenId = feature.screen;
+  const screen = site.screens.find((s) => s.id === screenId);
 
   // the idle walk through the features, until the visitor takes over
   useEffect(() => {
@@ -163,6 +164,12 @@ function Site({ site, flip }: { site: StudioSite; flip: boolean }) {
             <SiGithub aria-hidden="true" />
             <span>Code</span>
           </a>
+          {site.extra && (
+            <a href={site.extra.href} target="_blank" rel="noreferrer" className="text-link">
+              <span>{site.extra.label}</span>
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+          )}
           <span className="site__stack">{site.stack}</span>
         </div>
       </div>
@@ -171,7 +178,7 @@ function Site({ site, flip }: { site: StudioSite; flip: boolean }) {
         <div className="browser__frame">
           <div className="browser__bar">
             <Lock aria-hidden="true" className="browser__lock" />
-            <span className="browser__url">{site.urlLabel}</span>
+            <span className="browser__url">{screen?.url ?? site.urlLabel}</span>
             <a
               href={site.url}
               target="_blank"
@@ -198,7 +205,7 @@ function Site({ site, flip }: { site: StudioSite; flip: boolean }) {
           </div>
         </div>
         <p className="browser__note" aria-live="polite">
-          <b>{feature.label}.</b> Captured from the live site.
+          <b>{feature.label}.</b> {screen?.note ?? "Captured from the live site."}
         </p>
       </div>
     </article>
@@ -215,7 +222,8 @@ export default function Showcase() {
           </h2>
           <p className="t-lead">
             Each one is a concept build for a fictional business, so the brands are made up. Everything else is real:
-            the booking flows, the 3D scenes and the checkout run in your browser. Pick a feature to see where it lives.
+            the booking flows, the 3D scenes and the checkout run in your browser, and Gaming Fever comes with an AI
+            concierge and an owner portal. Pick a feature to see where it lives.
           </p>
         </header>
         {studioSites.map((s, i) => (

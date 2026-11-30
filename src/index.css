@@ -2481,6 +2481,17 @@
   flex: none;
   transform: translateY(-2px);
 }
+.ai__try {
+  margin-top: 22px;
+  max-width: 34rem;
+  color: var(--dim);
+  line-height: 1.6;
+}
+.ai__try .text-link {
+  display: flex;
+  width: fit-content;
+  margin-top: 4px;
+}
 .ai__proof {
   display: grid;
   gap: 8px;

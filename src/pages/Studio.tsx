@@ -21,7 +21,7 @@ const links = [
 
 const TITLE = "Websites by Janesh E";
 const DESCRIPTION =
-  "Booking sites, storefronts and interactive 3D for small businesses, designed and built by Janesh E. Three live concept sites to try.";
+  "Booking sites, storefronts, interactive 3D, AI concierges and owner portals for small businesses, designed and built by Janesh E. Three live concept sites to try.";
 
 export default function Studio() {
   useEffect(() => {

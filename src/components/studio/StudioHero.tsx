@@ -13,7 +13,8 @@ export default function StudioHero() {
           </h1>
           <div className="s-hero__side">
             <p className="s-hero__role">
-              Bookings, storefronts and 3D showrooms. <span>Designed and built by an engineer who can also put AI in them.</span>
+              Bookings, storefronts, 3D showrooms and the owner portals behind them.{" "}
+              <span>Designed and built by an engineer who can also put AI in them.</span>
             </p>
             <div className="s-hero__actions">
               <a href="#sites" className="btn btn-primary">

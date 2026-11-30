@@ -464,8 +464,18 @@ export type StudioSite = {
   /** the whole home page, top to bottom, for the hover scroll */
   page: string;
   stack: string;
-  screens: { id: string; src: string; alt: string }[];
+  screens: {
+    id: string;
+    src: string;
+    alt: string;
+    /** address shown in the frame when the screen isn't the home page */
+    url?: string;
+    /** replaces "Captured from the live site." when the screen was staged */
+    note?: string;
+  }[];
   features: StudioFeature[];
+  /** a second place to open, such as an owner portal */
+  extra?: { label: string; href: string };
 };
 
 const demoBase = "https://janesh-e.github.io/demo-websites";
@@ -476,24 +486,29 @@ export const studioSites: StudioSite[] = [
     id: "gaming-fever",
     name: "Gaming Fever",
     kind: "Gaming lounge, Bengaluru",
-    line: "A site for a late-night gaming lounge. Visitors browse the games, pick their exact station on a 3D floor plan and book a slot.",
+    line: "A site for a late-night gaming lounge, with the tools to run it. Visitors pick their exact station on a 3D floor plan or just ask the AI concierge, and the owner sees every booking and enquiry in a portal of their own.",
     url: `${demoBase}/gaming-fever/`,
     urlLabel: "janesh-e.github.io/demo-websites/gaming-fever",
     code: `${demoCode}/gaming-fever`,
     page: "/work/studio/gf-page.webp",
-    stack: "React, Vite, Three.js",
+    stack: "React, Three.js, OpenRouter, Cloudflare",
+    extra: { label: "Open the owner portal", href: `${demoBase}/gaming-fever/admin/` },
     screens: [
       { id: "home", src: "/work/studio/gf-home.webp", alt: "Gaming Fever home page: Play after dark, with Book a session and Explore games buttons over a red-lit lounge" },
-      { id: "games", src: "/work/studio/gf-games.webp", alt: "Gaming Fever game library: Counter-Strike 2, Tekken 8, Forza Horizon 5 and EA Sports FC 26, with platform filters" },
       { id: "booking", src: "/work/studio/gf-booking.webp", alt: "Gaming Fever booking: a 3D floor plan of PC stations beside a session builder with date, duration and start times" },
-      { id: "cafe", src: "/work/studio/gf-cafe.webp", alt: "Gaming Fever café: a burger and fries photo beside a tabbed menu with prices" },
+      { id: "concierge", src: "/work/studio/gf-concierge.webp", alt: "Fever Desk chat: a guest asks what's free for four tonight, the concierge compares a PS5 couch with PC stations, then offers a booking card for tomorrow 8 to 10 PM at ₹700", note: "Sample conversation, run through the real booking card." },
+      { id: "admin", src: "/work/studio/gf-admin.webp", alt: "Gaming Fever owner portal overview: bookings, revenue and occupancy today, a 7-day revenue chart and the sessions coming up next", url: "janesh-e.github.io/demo-websites/gaming-fever/admin" },
+      { id: "planner", src: "/work/studio/gf-planner.webp", alt: "Owner portal day planner: every station by hour, with bookings, walk-ins and a booking made by the AI concierge selected", url: "janesh-e.github.io/demo-websites/gaming-fever/admin" },
+      { id: "inbox", src: "/work/studio/gf-inbox.webp", alt: "Owner portal inbox: a company asks to book the whole PC Arena, with a drafted reply that quotes 6 stations for 3 hours at ₹3,240", url: "janesh-e.github.io/demo-websites/gaming-fever/admin", note: "Sample draft, written from the portal's live prices." },
     ],
     features: [
       { id: "first-move", label: "Two clear first moves", detail: "The first screen says what the place is and offers two choices: book a session or browse the games.", screen: "home", spot: [15, 55] },
-      { id: "library", label: "Game library with filters", detail: "Filter by PC, PlayStation or sim racing. Each game opens a short trailer preview.", screen: "games", spot: [29, 26] },
       { id: "floor", label: "Pick your station in 3D", detail: "An orbitable floor plan of the lounge. Every station is also a button, so it works by keyboard and without 3D.", screen: "booking", spot: [31, 52] },
       { id: "slots", label: "Slot booking with a live total", detail: "Choose the date, duration and start time and the price updates as you go.", screen: "booking", spot: [78, 78] },
-      { id: "menu", label: "Café menu in tabs", detail: "Burgers, drinks and sweets with prices, so people can plan a whole evening.", screen: "cafe", spot: [62, 40] },
+      { id: "concierge", label: "An AI concierge that books", detail: "Fever Desk answers from the lounge's own prices, games and live availability, then turns a request into a booking the guest confirms. Parties and complaints go to the owner's inbox. If the AI is unavailable, it still answers the common questions.", screen: "concierge", spot: [83, 79] },
+      { id: "portal", label: "An owner portal", detail: "Today's bookings, revenue and occupancy at a glance. Prices and sold-out items changed here show up on the site and in the concierge straight away.", screen: "admin", spot: [48, 27] },
+      { id: "planner", label: "Every station, hour by hour", detail: "A day planner for all 12 stations. Check guests in, cancel, and see which bookings came from the AI.", screen: "planner", spot: [80, 55] },
+      { id: "replies", label: "Replies drafted by AI", detail: "Enquiries from Instagram, email and the concierge land in one inbox. AI drafts a reply from the current prices, and the owner edits it before sending.", screen: "inbox", spot: [72, 49] },
     ],
   },
   {
@@ -557,6 +572,11 @@ export const studioOffers: StudioOffer[] = [
     seen: ["gaming-fever", "gridline"],
   },
   {
+    title: "Owner portals",
+    text: "Bookings, enquiries and prices in one place, so you run the business from the same system your customers use.",
+    seen: ["gaming-fever"],
+  },
+  {
     title: "Online stores",
     text: "Products, size guides, a bag and checkout. I have wired up Razorpay payments before, for HustlrMate.",
     seen: ["weft-hour"],
@@ -573,8 +593,8 @@ export const studioOffers: StudioOffer[] = [
   },
   {
     title: "AI features",
-    text: "An assistant that answers from your own menu, catalogue or FAQ, smarter search, or drafted replies to enquiries.",
-    seen: [],
+    text: "An assistant that answers from your own menu, catalogue or FAQ and takes bookings, or drafted replies to enquiries.",
+    seen: ["gaming-fever"],
     ai: true,
   },
 ];

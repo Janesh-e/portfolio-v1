@@ -26,6 +26,14 @@ export default function StudioAI() {
               <li key={idea}>{idea}</li>
             ))}
           </ul>
+          <p className="ai__try">
+            All three are working in Gaming Fever: Fever Desk answers and books from the lounge’s own data, and the owner
+            portal drafts replies to enquiries.{" "}
+            <a href="#gaming-fever" className="text-link">
+              <span>See them in action</span>
+              <ArrowRight aria-hidden="true" />
+            </a>
+          </p>
         </div>
 
         <div className="ai__proof">
