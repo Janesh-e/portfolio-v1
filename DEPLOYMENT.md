@@ -18,7 +18,7 @@ Cloudflare reorganises its dashboard from time to time, so a button may be worde
 
 ```jsonc
 {
-  "name": "janesh-portfolio",
+  "name": "portfolio",
   "compatibility_date": "2025-06-01",
   "assets": {
     "directory": "./dist",
@@ -29,7 +29,7 @@ Cloudflare reorganises its dashboard from time to time, so a button may be worde
 
 - `directory`: the built site that `npm run build` writes to `dist/`.
 - `not_found_handling: "single-page-application"`: the site is one React app with routes (`/`, `/studio`). This sends any unknown path to `index.html`, so `/studio` loads directly and survives a refresh, and made-up paths show the site's own "not found" page.
-- `name`: the Worker's name, and the start of its address (`janesh-portfolio.<your-subdomain>.workers.dev`). **It must match the name you give the project in the dashboard.** If you pick a different name there, change it here too and push.
+- `name`: the Worker's name, and the start of its address (`portfolio.<your-subdomain>.workers.dev`). **It must match the name you give the project in the dashboard.** If you pick a different name there, change it here too and push.
 
 This was checked locally with `wrangler deploy --dry-run` (81 files found) and `wrangler dev`: `/`, `/studio` and unknown paths all load the app, and `/cv.pdf` is served as a PDF.
 
@@ -44,7 +44,7 @@ This was checked locally with `wrangler deploy --dry-run` (81 files found) and `
 
 | Field | Value | Notes |
 | --- | --- | --- |
-| Project name | `janesh-portfolio` | Must match `name` in `wrangler.jsonc` |
+| Project name | `portfolio` | Must match `name` in `wrangler.jsonc` |
 | Build command | `npm ci && npm run build` | Installs with npm from `package-lock.json`, then builds |
 | Deploy command | `npx wrangler deploy` | Keep the prefilled value |
 | Non-production branch deploy command | `npx wrangler versions upload` | Keep whatever is prefilled. It builds previews for other branches without touching the live site |
@@ -60,7 +60,7 @@ Under **Advanced settings → Build variables**, add:
 
 These are **build** variables, not runtime variables, and the site doesn't need any runtime variables.
 
-Click **Deploy**. The first build takes a minute or two. When it finishes, Cloudflare shows the live URL, something like `https://janesh-portfolio.<your-subdomain>.workers.dev`.
+Click **Deploy**. The first build takes a minute or two. When it finishes, Cloudflare shows the live URL, something like `https://portfolio.<your-subdomain>.workers.dev`.
 
 ## Step 3: Check the live site
 

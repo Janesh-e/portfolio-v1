@@ -1,7 +1,7 @@
 // Cloudflare Workers config: serves the built site from dist/ as static assets.
 // "name" must match the Worker's name in the Cloudflare dashboard.
 {
-  "name": "janesh-portfolio",
+  "name": "portfolio",
   "compatibility_date": "2025-06-01",
   "assets": {
     "directory": "./dist",
