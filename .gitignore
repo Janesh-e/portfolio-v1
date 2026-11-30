@@ -25,3 +25,6 @@ dist-ssr
 
 # local screenshot browser profiles
 .taste-skill/
+
+# Cloudflare Wrangler local state
+.wrangler/
