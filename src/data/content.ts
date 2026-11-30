@@ -282,6 +282,7 @@ export const loop = [
 export const graphProjects = [
   { id: "rheticus", name: "Rheticus" },
   { id: "hustlrmate", name: "HustlrMate" },
+  { id: "voice-work", name: "Voice agents at NetoAI" },
   { id: "therasage", name: "TheraSage" },
   { id: "astrochat", name: "AstroChat" },
   { id: "nirman-netra", name: "Nirman Netra" },
@@ -291,6 +292,11 @@ export const graphProjects = [
 ] as const;
 
 export type GraphProjectId = (typeof graphProjects)[number]["id"];
+
+/** Graph projects that can't be linked or shown, with the reason. */
+export const privateProjects: Partial<Record<GraphProjectId, string>> = {
+  "voice-work": "Built at NetoAI, so it isn't public.",
+};
 
 export type Skill = { id: string; name: string; icon?: string; used: GraphProjectId[] };
 
@@ -305,20 +311,33 @@ export const skillGroups: { title: string; skills: Skill[] }[] = [
       { id: "hf", name: "Transformers", icon: "huggingface", used: ["therasage", "astrochat", "toxin"] },
       { id: "opencv", name: "OpenCV", icon: "opencv", used: ["nirman-netra", "rover"] },
       { id: "geo", name: "Rasterio and GeoPy", used: ["nirman-netra"] },
-      { id: "speech", name: "Speech to text and back", used: ["therasage"] },
       { id: "planning", name: "Path planning", used: ["rover"] },
     ],
   },
   {
     title: "LLMs and agents",
     skills: [
-      { id: "agents", name: "Agent loops and tool use", used: ["rheticus", "therasage"] },
+      { id: "agents", name: "Agent loops and tool use", used: ["rheticus", "therasage", "voice-work"] },
       { id: "langgraph", name: "LangGraph", icon: "langchain", used: ["therasage"] },
       { id: "langchain", name: "LangChain", icon: "langchain", used: ["astrochat"] },
       { id: "rag", name: "RAG and embeddings", used: ["astrochat", "rheticus"] },
       { id: "faiss", name: "FAISS", used: ["astrochat"] },
       { id: "mcp", name: "MCP servers", icon: "claude", used: ["rheticus"] },
       { id: "skills", name: "Agent skills", icon: "claude", used: ["rheticus"] },
+    ],
+  },
+  {
+    title: "Voice AI",
+    skills: [
+      { id: "voice-agents", name: "Voice agents", used: ["voice-work"] },
+      { id: "asr", name: "Speech recognition (ASR)", used: ["voice-work", "therasage"] },
+      { id: "tts", name: "Text to speech (TTS)", used: ["voice-work", "therasage"] },
+      { id: "elevenlabs", name: "ElevenLabs", icon: "elevenlabs", used: ["voice-work"] },
+      { id: "gemini-audio", name: "Gemini audio models", icon: "gemini", used: ["voice-work"] },
+      { id: "qwen-speech", name: "Qwen ASR and TTS", used: ["voice-work"] },
+      { id: "nemotron-asr", name: "Nemotron ASR", icon: "nvidia", used: ["voice-work"] },
+      { id: "open-tts", name: "Chatterbox, Kokoro, Maya, Voxtral, Soprano, Magpie", used: ["voice-work"] },
+      { id: "voice-deploy", name: "End-to-end model and agent deployment", used: ["voice-work"] },
     ],
   },
   {
@@ -340,6 +359,16 @@ export const skillGroups: { title: string; skills: Skill[] }[] = [
 export const alsoUsed = ["Keras", "spaCy", "NLTK", "Pinecone", "LoRA and QLoRA", "MLflow", "DVC", "Google Cloud", "R", "C and C++", "Java", "Vue.js", "Bash", "Git"];
 
 export const experience = [
+  {
+    when: "Jan 2026 to now",
+    role: "SDE-1, voice AI",
+    org: "NetoAI",
+    points: [
+      "Build voice agents and take them to production, owning the end-to-end deployment of both the models and the agents.",
+      "Work across speech providers and open models: ElevenLabs, Gemini, Qwen ASR and TTS, NVIDIA Nemotron ASR, and TTS models including Maya, Chatterbox, Voxtral, Kokoro, Soprano and Magpie.",
+      "Develop with AI coding agents in the loop, from the first spec to the release.",
+    ],
+  },
   {
     when: "Oct 2024 to Mar 2025",
     role: "Software and AI subsystem",
@@ -596,12 +625,18 @@ export const studioOffers: StudioOffer[] = [
     text: "An assistant that answers from your own menu, catalogue or FAQ and takes bookings, or drafted replies to enquiries.",
     seen: ["gaming-fever"],
   },
+  {
+    title: "Voice agents",
+    text: "An assistant that answers calls or talks to visitors on your site, takes bookings and hands off to you. I have built and deployed voice agents on ElevenLabs, Gemini and self-hosted open models.",
+    seen: [],
+  },
 ];
 
 export const studioAiIdeas = [
   "Answer customer questions from your own menu, price list or FAQ",
   "Help visitors find the right product, slot or package",
   "Draft replies to enquiries and bookings for you to approve",
+  "Pick up calls and take bookings with a voice agent, in the languages your customers speak",
 ];
 
 export const studioLoop = [
@@ -648,4 +683,26 @@ export const studioRoutes = [
     what: "What your customers ask most, and where the answers live now.",
     subject: "AI for my site: ",
   },
+];
+
+/* ------------------------------------------------------------------
+   Studio: where past clients are, for the dot map on /studio
+   ------------------------------------------------------------------ */
+
+export type ClientPlace = {
+  id: string;
+  city: string;
+  country: string;
+  lat: number;
+  lon: number;
+  clients: number;
+};
+
+export const clientPlaces: ClientPlace[] = [
+  { id: "chennai", city: "Chennai", country: "India", lat: 13.08, lon: 80.27, clients: 2 },
+  { id: "bengaluru", city: "Bengaluru", country: "India", lat: 12.97, lon: 77.59, clients: 1 },
+  { id: "mumbai", city: "Mumbai", country: "India", lat: 19.08, lon: 72.88, clients: 1 },
+  { id: "dubai", city: "Dubai", country: "UAE", lat: 25.2, lon: 55.27, clients: 1 },
+  { id: "ajman", city: "Ajman", country: "UAE", lat: 25.41, lon: 55.51, clients: 1 },
+  { id: "brussels", city: "Brussels", country: "Belgium", lat: 50.85, lon: 4.35, clients: 1 },
 ];

@@ -17,8 +17,8 @@ export default function StudioAI() {
               Need AI in it too?
             </h2>
             <p className="t-lead">
-              AI is my main work. I build AI products from the model to the app people use, so adding it to your site is
-              the same job, not a plugin bolted on.
+              AI is my main work. I build AI products from the model to the app people use, including voice agents that
+              talk to customers, so adding it to your site is the same job, not a plugin bolted on.
             </p>
           </header>
           <ul className="ai__ideas" aria-label="Things AI could do on your site">

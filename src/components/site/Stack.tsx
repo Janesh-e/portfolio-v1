@@ -17,9 +17,12 @@ import {
   SiSqlite,
   SiDocker,
   SiGooglechrome,
+  SiElevenlabs,
+  SiGooglegemini,
+  SiNvidia,
 } from "react-icons/si";
 import type { IconType } from "react-icons";
-import { alsoUsed, graphProjects, skillGroups, type GraphProjectId } from "@/data/content";
+import { alsoUsed, graphProjects, privateProjects, skillGroups, type GraphProjectId } from "@/data/content";
 import { heat } from "@/lib/heat";
 import { useInView, usePrefersReducedMotion } from "@/hooks/use-motion";
 
@@ -41,6 +44,9 @@ const ICONS: Record<string, { Icon: IconType; color: string }> = {
   sqlite: { Icon: SiSqlite, color: "#6FB6E3" },
   docker: { Icon: SiDocker, color: "#2496ED" },
   chrome: { Icon: SiGooglechrome, color: "#4285F4" },
+  elevenlabs: { Icon: SiElevenlabs, color: "#e8ecef" },
+  gemini: { Icon: SiGooglegemini, color: "#8E75F0" },
+  nvidia: { Icon: SiNvidia, color: "#76B900" },
 };
 
 type Focus = { kind: "skill"; id: string } | { kind: "proj"; id: GraphProjectId } | null;
@@ -249,6 +255,7 @@ export default function Stack() {
                   >
                     <span className="proj__dot" aria-hidden="true" />
                     {p.name}
+                    {privateProjects[p.id] && <span className="proj__private">private</span>}
                   </button>
                 </li>
               ))}
@@ -257,7 +264,9 @@ export default function Stack() {
               {shown && shown.kind === "skill"
                 ? `${skillById[shown.id]?.name}: used in ${links.projects.size} ${links.projects.size === 1 ? "project" : "projects"}.`
                 : shown && shown.kind === "proj"
-                  ? `${graphProjects.find((p) => p.id === shown.id)?.name}: built with ${links.skills.size} of these tools.`
+                  ? `${graphProjects.find((p) => p.id === shown.id)?.name}: built with ${links.skills.size} of these tools.${
+                      privateProjects[shown.id as GraphProjectId] ? ` ${privateProjects[shown.id as GraphProjectId]}` : ""
+                    }`
                   : "Tap a tool or a project to pin it."}
             </p>
           </div>

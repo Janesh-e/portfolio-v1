@@ -33,3 +33,4 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 - Prices are not shown. The page says projects are quoted after a conversation. Ask the user before adding numbers.
 - The service list is inferred from the demos plus HustlrMate's Razorpay work. The user should confirm it.
+- 2026-11-30: added the "Clients so far" dot map (ClientMap.tsx) after the sites. Client cities and counts come from the user (`clientPlaces` in content.ts); Ajman has 1 client (confirmed by the user). Heat is a gaussian sum over nearby cities (180 km spread), coloured on the green-to-orange half of the heat ramp. Land grid is generated from Natural Earth (src/data/worldDots.ts).

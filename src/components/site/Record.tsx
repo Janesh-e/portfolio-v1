@@ -118,7 +118,8 @@ export default function Record() {
             The record
           </h2>
           <p className="t-lead">
-            Internships, a rover team, two degrees at once, and the competitions along the way.
+            Voice AI at NetoAI, internships before it, a rover team, two degrees at once, and the competitions along the
+            way.
           </p>
         </header>
 

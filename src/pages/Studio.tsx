@@ -6,6 +6,7 @@ import PageField from "@/components/site/PageField";
 import Contact from "@/components/site/Contact";
 import StudioHero, { projectMail } from "@/components/studio/StudioHero";
 import Showcase from "@/components/studio/Showcase";
+import ClientMap from "@/components/studio/ClientMap";
 import Offers from "@/components/studio/Offers";
 import StudioAI from "@/components/studio/StudioAI";
 import StudioProcess from "@/components/studio/StudioProcess";
@@ -13,6 +14,7 @@ import { studioRoutes } from "@/data/content";
 
 const links = [
   { id: "sites", label: "Sites" },
+  { id: "clients", label: "Clients" },
   { id: "services", label: "Services" },
   { id: "ai", label: "AI" },
   { id: "process", label: "How it works" },
@@ -61,6 +63,7 @@ export default function Studio() {
       <main id="main" className="page-content">
         <StudioHero />
         <Showcase />
+        <ClientMap />
         <Offers />
         <StudioAI />
         <StudioProcess />

@@ -22,8 +22,8 @@ export default function Hero() {
         </p>
 
         <p className="t-lead hero__sub">
-          I work across the whole life of an AI product: the model, the system around it, and the interface people
-          use. I learn by building, and I treat AI as a collaborator at every step, from the first idea to the
+          I work across the whole life of an AI product, from LLM and voice agents to computer vision: the model, the
+          system around it, and the interface people use. I learn by building, and I treat AI as a collaborator at every step, from the first idea to the
           release.
         </p>
 
