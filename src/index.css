@@ -2487,11 +2487,6 @@
   color: var(--dim);
   line-height: 1.6;
 }
-.ai__try .text-link {
-  display: flex;
-  width: fit-content;
-  margin-top: 4px;
-}
 .ai__proof {
   display: grid;
   gap: 8px;

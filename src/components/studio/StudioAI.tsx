@@ -27,12 +27,8 @@ export default function StudioAI() {
             ))}
           </ul>
           <p className="ai__try">
-            All three are working in Gaming Fever: Fever Desk answers and books from the lounge’s own data, and the owner
-            portal drafts replies to enquiries.{" "}
-            <a href="#gaming-fever" className="text-link">
-              <span>See them in action</span>
-              <ArrowRight aria-hidden="true" />
-            </a>
+            The AI works from your own information, so it doesn’t make up prices or promises. Anything it can’t answer
+            comes to you, and your site keeps working if the AI is ever down.
           </p>
         </div>
 

@@ -558,7 +558,7 @@ export const studioSites: StudioSite[] = [
   },
 ];
 
-export type StudioOffer = { title: string; text: string; seen: string[]; ai?: boolean };
+export type StudioOffer = { title: string; text: string; seen: string[] };
 
 export const studioOffers: StudioOffer[] = [
   {
@@ -595,7 +595,6 @@ export const studioOffers: StudioOffer[] = [
     title: "AI features",
     text: "An assistant that answers from your own menu, catalogue or FAQ and takes bookings, or drafted replies to enquiries.",
     seen: ["gaming-fever"],
-    ai: true,
   },
 ];
 

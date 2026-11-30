@@ -1,4 +1,3 @@
-import { ArrowDown } from "lucide-react";
 import { studioOffers, studioSites } from "@/data/content";
 
 const nameOf = Object.fromEntries(studioSites.map((s) => [s.id, s.name]));
@@ -30,14 +29,6 @@ export default function Offers() {
                       {nameOf[id]}
                     </a>
                   ))}
-                </p>
-              )}
-              {o.ai && (
-                <p className="offer__seen">
-                  <a href="#ai" className="chip chip--link">
-                    <ArrowDown aria-hidden="true" />
-                    Why I can do this
-                  </a>
                 </p>
               )}
             </li>
